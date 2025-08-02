@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: "Inter", system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary-600 hover:bg-primary-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-200 hover:bg-gray-300 text-gray-900 font-medium py-2 px-4 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2;
+  }
+
+  .btn-danger {
+    @apply bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2;
+  }
+
+  .input-field {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent;
+  }
+
+  .card {
+    @apply bg-white rounded-lg shadow-sm border border-gray-200 p-6;
+  }
+
+  .video-container {
+    @apply relative bg-gray-900 rounded-lg overflow-hidden;
+  }
+
+  .video-grid {
+    @apply grid gap-4;
+  }
+
+  .video-grid-1 {
+    @apply grid-cols-1;
+  }
+  .video-grid-2 {
+    @apply grid-cols-2;
+  }
+  .video-grid-3 {
+    @apply grid-cols-2 lg:grid-cols-3;
+  }
+  .video-grid-4 {
+    @apply grid-cols-2 lg:grid-cols-4;
+  }
+  .video-grid-5 {
+    @apply grid-cols-2 lg:grid-cols-3 xl:grid-cols-5;
+  }
+  .video-grid-6 {
+    @apply grid-cols-2 lg:grid-cols-3 xl:grid-cols-6;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .backdrop-blur {
+    backdrop-filter: blur(8px);
+  }
+}
+
+/* Custom animations */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.33);
+  }
+  40%,
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 1.25s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+/* Video call specific styles */
+.video-participant {
+  @apply relative bg-gray-900 rounded-lg overflow-hidden;
+  aspect-ratio: 16/9;
+}
+
+.video-participant video {
+  @apply w-full h-full object-cover;
+}
+
+.video-participant.self video {
+  @apply object-cover;
+}
+
+.video-participant.remote video {
+  @apply object-cover;
+}
+
+.participant-info {
+  @apply absolute bottom-2 left-2 bg-black bg-opacity-50 text-white px-2 py-1 rounded text-sm;
+}
+
+.participant-avatar {
+  @apply w-12 h-12 bg-primary-600 rounded-full flex items-center justify-center text-white font-semibold;
+}
+
+/* Chat styles */
+.chat-message {
+  @apply mb-3 p-3 rounded-lg;
+}
+
+.chat-message.own {
+  @apply bg-primary-100 text-primary-900 ml-8;
+}
+
+.chat-message.other {
+  @apply bg-gray-100 text-gray-900 mr-8;
+}
+
+.chat-message.system {
+  @apply bg-yellow-100 text-yellow-800 text-center text-sm italic;
+}
+
+/* Loading spinner */
+.spinner {
+  @apply animate-spin rounded-full border-2 border-gray-300 border-t-primary-600;
+}
